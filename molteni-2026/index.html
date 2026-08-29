@@ -1,0 +1,380 @@
+<title>Tóm tắt Molteni 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<!-- ================================================================
+     TÓM TẮT PAPER — bản nháp để tự sửa.
+
+     BỐ CỤC TAB: mỗi <section class="panel"> = một tab.
+       Thêm/bớt tab: sửa <nav class="tabs"> + thêm/bớt <section class="panel">,
+       khớp id  (button data-panel="X"  ↔  <section id="X">).
+       Panel ĐẦU không có thuộc tính hidden; các panel sau đều có hidden.
+
+     KHỐI NỘI DUNG:
+        <div class="me">     = "cách mình hiểu"
+        <div class="paper">  = "trong paper viết"
+        <div class="ask">    = "cần hỏi thầy / chưa chắc"
+     ================================================================ -->
+
+<style>
+:root{
+  --bg:#f7f6f3;
+  --surface:#fffdfa;
+  --surface-2:#efede7;
+  --ink:#1c1c22;
+  --ink-soft:#55555f;
+  --rule:#e3e1da;
+  --accent:#33468f;
+  --accent-soft:#e9ecf7;
+  --me:#2b6a54;
+  --me-bg:#e6f1ec;
+  --ask:#9a5f18;
+  --ask-bg:#f5e9da;
+  --on-accent:#ffffff;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15151a;
+    --surface:#1d1d25;
+    --surface-2:#25252e;
+    --ink:#e9e8ec;
+    --ink-soft:#a3a3ad;
+    --rule:#30303a;
+    --accent:#9db0f4;
+    --accent-soft:#22273c;
+    --me:#63c9a6;
+    --me-bg:#16352c;
+    --ask:#dca566;
+    --ask-bg:#38291a;
+    --on-accent:#15151a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15151a;
+  --surface:#1d1d25;
+  --surface-2:#25252e;
+  --ink:#e9e8ec;
+  --ink-soft:#a3a3ad;
+  --rule:#30303a;
+  --accent:#9db0f4;
+  --accent-soft:#22273c;
+  --me:#63c9a6;
+  --me-bg:#16352c;
+  --ask:#dca566;
+  --ask-bg:#38291a;
+  --on-accent:#15151a;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.68;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:64rem;margin:0 auto;padding:clamp(26px,5vw,64px) clamp(18px,4vw,40px) 100px}
+.doc{max-width:44rem;margin:0 auto}
+
+h1,h2,h3{font-family:"Spectral",Georgia,serif;font-weight:600;text-wrap:balance;line-height:1.22}
+h1{font-size:clamp(1.9rem,4.6vw,2.7rem);letter-spacing:-.01em;margin:0 0 .4em}
+h2{font-size:clamp(1.35rem,3vw,1.75rem);margin:2.7em 0 .6em;padding-top:.85em;border-top:1px solid var(--rule)}
+h2 .n{font-family:"IBM Plex Mono",monospace;font-size:.62em;color:var(--accent);font-weight:500;margin-right:.7em;vertical-align:.12em}
+h3{font-size:1.12rem;margin:1.9em 0 .45em;font-weight:600}
+p{margin:0 0 1.05em}
+ul,ol{margin:0 0 1.15em;padding-left:1.35em}
+li{margin:.3em 0}
+a{color:var(--accent);text-underline-offset:2px}
+strong{font-weight:600}
+em{font-style:italic}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.88em;background:var(--surface-2);padding:.08em .36em;border-radius:3px}
+
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 1.3em;font-weight:500;
+}
+.subtitle{font-family:"Spectral",Georgia,serif;font-style:italic;font-size:1.12rem;color:var(--ink-soft);margin:0 0 .3em}
+.byline{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--ink-soft);margin:0 0 1.8em}
+
+/* tabs */
+.tabs{
+  display:flex;flex-wrap:wrap;gap:.1em;
+  margin:0 0 2em;
+  border-bottom:1px solid var(--rule);
+}
+.tabs button{
+  appearance:none;-webkit-appearance:none;background:none;border:none;
+  font-family:"IBM Plex Sans",sans-serif;font-size:.9rem;font-weight:500;
+  color:var(--ink-soft);
+  padding:.6em .85em;margin-bottom:-1px;
+  border-bottom:2px solid transparent;
+  cursor:pointer;transition:color .12s;
+}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+
+.panel[hidden]{display:none}
+.panel{animation:fade .18s ease}
+.panel > h2:first-child{margin-top:0;padding-top:0;border-top:none}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+/* callouts */
+.me,.paper,.ask{
+  border-radius:5px;padding:.95em 1.15em;margin:1.3em 0;font-size:.97rem;
+  border:1px solid var(--rule);
+}
+.me{background:var(--me-bg);border-color:color-mix(in srgb,var(--me) 35%,transparent)}
+.paper{background:var(--surface);border-left:3px solid var(--ink-soft)}
+.ask{background:var(--ask-bg);border-color:color-mix(in srgb,var(--ask) 40%,transparent)}
+.me > .lbl,.paper > .lbl,.ask > .lbl{
+  display:block;font-family:"IBM Plex Mono",monospace;font-size:.66rem;
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5em;font-weight:500;
+}
+.me > .lbl{color:var(--me)}
+.paper > .lbl{color:var(--ink-soft)}
+.ask > .lbl{color:var(--ask)}
+.me p:last-child,.paper p:last-child,.ask p:last-child,
+.me ul:last-child,.paper ul:last-child,.ask ul:last-child{margin-bottom:0}
+
+.tldr{
+  background:var(--accent);color:var(--on-accent);
+  border-radius:6px;padding:1.2em 1.4em;margin:0;
+}
+.tldr .lbl{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8;display:block;margin-bottom:.5em}
+.tldr p{margin:0 0 .6em;font-size:1.02rem}
+.tldr p:last-child{margin:0}
+.tldr code{background:color-mix(in srgb,var(--on-accent) 18%,transparent);color:inherit}
+
+.block{background:var(--surface);border:1px solid var(--rule);border-radius:6px;overflow-x:auto;margin:1.5em 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.9rem}
+th,td{text-align:left;padding:.65em .9em;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{
+  font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-soft);background:var(--surface-2);font-weight:500;
+}
+tbody tr:last-child td{border-bottom:none}
+td:first-child,th:first-child{font-weight:500}
+
+.fig{margin:1.6em 0;text-align:center}
+.fig img{max-width:100%;height:auto;background:#fdfdfd;border:1px solid var(--rule);border-radius:6px;padding:1em}
+.fig figcaption{font-size:.8rem;color:var(--ink-soft);margin-top:.55em;font-family:"IBM Plex Mono",monospace}
+
+.foot{margin-top:3.5em;padding-top:1.3em;border-top:1px solid var(--rule);font-size:.82rem;color:var(--ink-soft)}
+.foot code{font-size:.82em}
+
+@media (max-width:640px){body{font-size:16px}}
+</style>
+
+<noscript><style>.panel[hidden]{display:block}.tabs{display:none}.panel + .panel{margin-top:1.5em}</style></noscript>
+
+<div class="wrap">
+<div class="doc">
+
+<p class="eyebrow">Notes on paper</p>
+<h1>Learning quantum observables from classical data</h1>
+<p class="subtitle">Molteni, Gyurik &amp; Dunjko --- <em>Exponential quantum advantages in learning quantum observables from classical data</em></p>
+
+
+<nav class="tabs" role="tablist" aria-label="Các phần">
+  <button role="tab" id="t-chot"    aria-controls="p-chot"    data-panel="p-chot">Khẳng định của tác giả</button>
+  <button role="tab" id="t-context" aria-controls="p-context" data-panel="p-context">Bối cảnh</button>
+  <button role="tab" id="t-qml"     aria-controls="p-qml"     data-panel="p-qml">Hai kiểu QML</button>
+  <button role="tab" id="t-method"  aria-controls="p-method"  data-panel="p-method">Methodology</button>
+  <button role="tab" id="t-results" aria-controls="p-results" data-panel="p-results">Kết quả</button>
+  <button role="tab" id="t-impact"  aria-controls="p-impact"  data-panel="p-impact">Ý nghĩa &amp; hạn chế</button>
+</nav>
+
+<!-- ========================= TAB: Chốt ========================= -->
+<section class="panel" id="p-chot" role="tabpanel" aria-labelledby="t-chot">
+<div class="tldr">
+  <span class="lbl">Conclusion</span>
+  <p>Bài này chứng minh <strong>lợi thế lượng tử theo cấp số nhân - có chứng minh lý thuyết chặt chẽ - cho một tác vụ học có ý nghĩa vật lý</strong>: dự đoán giá trị kỳ vọng của một observable chưa biết trên trạng thái many-body, từ dữ liệu đo cổ điển.</p>
+  <p>Đây là công trình đầu tiên đưa ra luận điểm về <strong><em>"clear boundaries between classical and quantum learning algorithms when dealing with data generated by quantum processes"</em></strong>.</p>
+</div>
+</section>
+
+<!-- ========================= TAB: Bối cảnh ========================= -->
+<section class="panel" id="p-context" role="tabpanel" aria-labelledby="t-context" hidden>
+<h2><span class="n">1</span>Bối cảnh &amp; vấn đề</h2>
+
+<p>Máy tính lượng tử được kỳ vọng ở hai chỗ: <strong>(a)</strong> mô phỏng vật lý many-body - điều này khá rõ ràng, và <strong>(b)</strong> machine learning - mới hơn, chưa chắc chắn. Bằng cách kết hợp, "ML cho vật lý many-body" được kỳ vọng là hướng lý tưởng để ưu thế lượng tử xuất hiện.</p>
+
+<h3>Plot twist: "power of data"</h3>
+<p>Nhưng một loạt công trình của Huang và cộng sự cho thấy điều bất ngờ: <strong>nếu learner cổ điển có sẵn dữ liệu</strong> (các giá trị kỳ vọng đã đo), thì độ khó của bài toán sụp đổ.</p>
+<ul>
+  <li><strong>[8]</strong> Huang 2021 (<em>Power of data in QML</em>): dữ liệu nâng model cổ điển lên ngang model lượng tử, kể cả khi mạch sinh dữ liệu là khó mô phỏng cổ điển.</li>
+  <li><strong>[9]</strong> Huang 2022 (<em>Provably efficient machine learning...</em>): <em>chứng minh</em> ML cổ điển học được tính chất ground state của Hamiltonian local - <strong>với điều kiện hệ có constant spectral gap</strong>.</li>
+  <li><strong>[10]</strong> Lewis 2024 (<em>Improved machine learning algorithm...</em>): cải tiến [9] - ít mẫu hơn, ít thông tin tiên nghiệm hơn. Nhưng đạt cùng thông tin spectral gap.</li>
+</ul>
+<div class="me">
+  <span class="lbl">Luận điểm 1</span>
+  <p>[8][9][10] không đơn thuần mô tả "classical thắng" một cách chung chung. Kết quả của họ <strong>có điều kiện ràng buộc</strong>: classical + data chỉ bắt kịp lượng tử khi hệ vật lý "well-behaved" - cụ thể là hệ <em>gapped</em>, nghĩa là ground state biến đổi trơn tru theo tham số nên nội suy được từ ít mẫu.</p>
+  <p>Molteni nhắm đúng vào phần <strong>ngoài</strong> điều kiện đó: khi hệ không còn "well-behaved" như vậy, cổ điển thất bại mà lượng tử thì không. Đó là chỗ họ đặt ranh giới (chi tiết ở mục 4).</p>
+</div>
+
+<h3>Các separation có chứng minh trước đây - đều là hàm mật mã / crytographic function (</h3>
+<p>Đã có những chứng minh chặt chẽ rằng quantum thắng classical theo cấp số nhân - nhưng tất cả đều xây dựng trên <strong>hàm mật mã</strong>:</p>
+<ul>
+  <li><strong>[4]</strong> Servedio-Gortler 2004: separation đầu tiên (factoring / one-way function).</li>
+  <li><strong>[3]</strong> Liu-Arunachalam-Temme 2021: SVM + quantum kernel, dựa trên discrete logarithm.</li>
+  <li><strong>[5]</strong> Sweke 2021: bài toán generative, dựa trên Decisional Diffie-Hellman.</li>
+</ul>
+<div class="paper">
+  <span class="lbl">Hàm mật mã là gì</span>
+  <p>Hàm dễ tính xuôi nhưng tin là khó đảo ngược bằng máy cổ điển (vd discrete logarithm, factoring - nền của RSA); máy lượng tử phá được bằng thuật toán Shor. Bài toán học gắn nhãn theo hàm này thì thừa hưởng độ khó cổ điển, nhưng <strong>nhân tạo</strong> - không hệ vật lý nào sinh ra dữ liệu kiểu đó.</p>
+</div>
+
+<h3>Research gap, và công trình của [11]</h3>
+<p><strong>[11]</strong> Gyurik–Dunjko 2023 <em>(Exponential separations between classical and quantum learners)</em> là công trình đầu tiên vượt ra khỏi định kiến về hàm mật mã: họ cho thấy có thể xây dựng separation từ <em>bất kỳ hàm BQP-complete nào</em> (tức là gắn được với vật lý). Nhưng có hai điểm yếu:</p>
+<ol>
+  <li>Giả thiết hardness của họ thuộc loại <em>heuristic / phân phối</em> - hợp lý nhưng ít được nghiên cứu kỹ.</li>
+  <li>Thuật toán lượng tử của họ chỉ là <em>brute-force</em> trên một concept class nhỏ (kích thước đa thức) - không phải thuật toán ML thật.</li>
+</ol>
+
+<div class="me">
+  <span class="lbl">Luận điểm 2</span>
+  <p>Molteni <strong>lấp khoảng trống giữa hai nhánh</strong>: một separation cổ điển–lượng tử <em>có chứng minh chặt chẽ</em>, nhưng cho một tác vụ <em>vật lý thật</em> - dự đoán giá trị kỳ vọng <code>Tr[O ρ(x)]</code> của một observable chưa biết trên trạng thái many-body.</p>
+  <p>Và giải quyết đúng hai điểm yếu từ công trình của [11]:</p>
+  <ul>
+    <li><strong>Điểm yếu 1 →</strong> dùng giả thiết <code>BQP ⊄ P/poly</code> (phát biểu về lớp bài toán quyết định, chuẩn và được nghiên cứu kỹ hơn) thay cho giả thiết heuristic/phân phối.</li>
+    <li><strong>Điểm yếu 2 →</strong> đưa ra thuật toán ML thật - hồi quy LASSO trên feature là kỳ vọng Pauli local - chạy được trên concept class kích thước mũ, không phải brute-force.</li>
+  </ul>
+</div>
+</section>
+
+<!-- ========================= TAB: Hai kiểu QML ========================= -->
+<section class="panel" id="p-qml" role="tabpanel" aria-labelledby="t-qml" hidden>
+<h2><span class="n">2</span>QML in Qmes vs QML in many-body physics</h2>
+
+<p>Cùng gọi là "QML" nhưng được phân theo <em>loại dữ liệu</em> × <em>loại thuật toán</em>:</p>
+
+<figure class="fig">
+  <img src="qml-taxonomy.png" alt="Taxonomy QML: Data Type × Algorithm Type">
+  <figcaption>Taxonomy chuẩn (Dunjko–Briegel 2018; Cerezo et al. 2022).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Qmes</strong> = ô <strong>[Classical data × Quantum algorithm]</strong>: encode dataset cổ điển tùy ý <code>x → |x⟩</code> qua feature map mình thiết kế, rồi quantum kernel + SVC. Lợi thế nhắm tới: <strong>heuristic</strong>.</li>
+  <li><strong>Bài này</strong> = ô <strong>[Quantum data × Classical algorithm]</strong>: dữ liệu là phép đo một hệ many-body thật; learner cổ điển học map <code>x ↦ ⟨O⟩</code>. Câu hỏi của paper: learner cổ điển ở ô này có thua learner có máy lượng tử (ô Quantum × Quantum) không? Lợi thế: <strong>có chứng minh</strong>.</li>
+</ul>
+</section>
+
+<!-- ========================= TAB: Methodology ========================= -->
+<section class="panel" id="p-method" role="tabpanel" aria-labelledby="t-method" hidden>
+<h2><span class="n">3</span>Methodology</h2>
+
+<p>Để chứng minh một separation giữa quantum và classical, cần chứng minh <strong>hai vế tách rời</strong>:</p>
+<ul>
+  <li><strong>classical-hardness</strong> - không thuật toán cổ điển nào, ở poly-time, học được;</li>
+  <li><strong>quantum-easy</strong> - có thuật toán lượng tử, ở poly-time, học được.</li>
+</ul>
+<p>Hai câu này chứa những từ chưa có định nghĩa toán học: "học được", "không thuật toán nào". Để biến chúng thành định lý, tác giả bắt đầu với hai bộ công cụ.</p>
+
+<h3>Nền tảng lý thuyết</h3>
+<div class="me">
+
+  <p><strong>PAC learning</strong> - định nghĩa "học được / không học được" bằng một công thức rõ ràng, không phải nhận định: cho mọi phân phối input, sau đa thức mẫu, mô hình sai dưới ngưỡng cho trước với xác suất cao, và chạy trong đa thức thời gian. Định nghĩa này đo <em>cùng một cách</em> cho cả learner cổ điển lẫn learner lượng tử - nếu hai bên đo bằng thước khác nhau thì so sánh vô nghĩa.</p>
+  <p><strong>Complexity theory</strong> - chỉ cần cho vế cổ điển, để chứng minh "không tồn tại thuật toán cổ điển nào học được trong thời gian đa thức". Không ai chứng minh trực tiếp được điều này, nên phải quy dẫn: giả sử learner cổ điển tồn tại → suy ra <code>BQP ⊆ P/poly</code> (mạch cổ điển nhỏ mô phỏng mọi tính toán lượng tử) → mâu thuẫn giả thiết chuẩn <code>BQP ⊄ P/poly</code>.</p>
+</div>
+
+<h3>Ứng dụng vào bài toán học observables</h3>
+<p>Các đối tượng của PAC được gán như sau:</p>
+<ul>
+  <li><strong>concept class</strong> = tập tất cả observable có thể có; mỗi observable là một tổ hợp tuyến tính các Pauli string local <code>O(α) = Σ αᵢ Pᵢ</code>, và "học" nghĩa là đoán ra vector <code>α</code>.</li>
+  <li><strong>input <code>x</code></strong> = mô tả một trạng thái vật lý (tiến hóa thời gian, hoặc ground state).</li>
+  <li><strong>data</strong> = các cặp <code>(xℓ, yℓ)</code>, với <code>yℓ</code> là <code>⟨O⟩</code> đo được (có nhiễu shot).</li>
+</ul>
+</section>
+
+<!-- ========================= TAB: Kết quả ========================= -->
+<section class="panel" id="p-results" role="tabpanel" aria-labelledby="t-results" hidden>
+<h2><span class="n">4</span>Kết quả chính</h2>
+
+<h3>Ba định lý</h3>
+<div class="block">
+<table>
+<thead><tr><th>Định lý</th><th>Bài toán</th><th>Trạng thái input</th></tr></thead>
+<tbody>
+<tr><td>Thm 1</td><td>Time-evolution problem</td><td><code>ρ_H(x) = e^{iHτ}|x⟩⟨x|e^{−iHτ}</code>, <code>H</code> cố định, <code>x</code> lấy từ một phân phối</td></tr>
+<tr><td>Thm 2</td><td>Ground state problem</td><td>ground state của <code>H(x)</code>, họ Hamiltonian có <strong>gap phân rã đa thức</strong></td></tr>
+<tr><td>Thm 3</td><td>Unitarily-parametrized observable</td><td><code>O(α) = W(α) O W†(α)</code>, learner non-adaptive; cần có sẵn cách học <code>W</code> từ query access</td></tr>
+</tbody>
+</table>
+</div>
+
+<figure class="fig">
+  <img src="statistical_table.png">
+</figure>
+</section>
+
+<!-- ========================= TAB: Ý nghĩa & hạn chế ========================= -->
+<section class="panel" id="p-impact" role="tabpanel" aria-labelledby="t-impact" hidden>
+<h2><span class="n">5</span>Ý nghĩa &amp; hạn chế</h2>
+
+<div class="me">
+  <span class="lbl">Ý nghĩa</span>
+  <p>Đây là bằng chứng chặt chẽ đầu tiên rằng ML lượng tử thực sự có ích cho một bài toán <em>vật lý có ý nghĩa</em> (không phải bài mật mã dựng riêng). Hàm ý mà tác giả đưa ra: với hệ many-body "không phức tạp / well-behaved" (có spectral gap) thì có data đo là đủ cho ML cổ điển - lợi thế lượng tử chỉ xuất hiện khi hệ khó thật sự. Bài này chỉ ra <em>chỗ nào đáng tìm</em>.</p>
+</div>
+
+<div class="me">
+  <span class="lbl">Hạn chế</span>
+  <ul>
+    <li><strong>Mới là kết quả trên giấy.</strong> Bài toán khó dùng trong chứng minh thuộc loại khó nhất trong tầm với của máy lượng tử (BQP-complete), cần một máy lượng tử sửa lỗi hoàn chỉnh - thứ chưa tồn tại. Thiết bị NISQ hiện nay không chạy nổi.</li>
+    <li><strong>Cần một giả định về cách data được sinh ra.</strong> Separation chỉ đúng khi: chọn ngẫu nhiên một Hamiltonian, chạy thí nghiệm, rồi <em>sau đó</em> mới cho mình biết đó là Hamiltonian nào - thông tin này chính là <code>x</code>. Nếu mình kiểm soát hoàn toàn hệ và chọn được thí nghiệm nào để chạy, bài toán đổi bản chất và lập luận không áp thẳng vào được.</li>
+    <li><strong>Còn một câu hỏi mở</strong> (dòng cuối Table 1): nếu learner chỉ cần <em>gọi tên</em> observable đã sinh ra data, thay vì <em>dự đoán</em> phép đo mới - thì cổ điển có khó không? Chưa ai biết. Đây là câu hỏi mở từ [11], nay đặt trong bối cảnh vật lý.</li>
+  </ul>
+</div>
+</section>
+
+</div>
+</div>
+
+<script>
+(function(){
+  var tabs = [].slice.call(document.querySelectorAll('.tabs button'));
+  var panels = [].slice.call(document.querySelectorAll('.panel'));
+  if(!tabs.length) return;
+
+  function show(id, save){
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-panel') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function(p){ p.hidden = (p.id !== id); });
+    if(save){
+      try{ localStorage.setItem('molteni-tab', id); }catch(e){}
+      if(history.replaceState) history.replaceState(null, '', '#' + id);
+      var tb = document.querySelector('.tabs');
+      if(tb && tb.getBoundingClientRect().top < 0) tb.scrollIntoView();
+    }
+  }
+
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ show(t.getAttribute('data-panel'), true); });
+    t.addEventListener('keydown', function(e){
+      var dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if(!dir) return;
+      e.preventDefault();
+      var next = tabs[(i + dir + tabs.length) % tabs.length];
+      next.focus();
+      show(next.getAttribute('data-panel'), true);
+    });
+  });
+
+  var start = null;
+  var hash = location.hash.replace('#','');
+  if(hash){
+    var el = document.getElementById(hash);
+    if(el && el.classList.contains('panel')) start = hash;
+  }
+  if(!start){
+    try{ var s = localStorage.getItem('molteni-tab'); if(s && document.getElementById(s)) start = s; }catch(e){}
+  }
+  if(!start) start = tabs[0].getAttribute('data-panel');
+  show(start, false);
+})();
+</script>
